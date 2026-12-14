@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.controlador.MaterialController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="PrestaLibros - Material de la biblioteca"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtBuscar" promptText="Buscar por título, tipo o año..."/>
+
+    <TableView fx:id="tablaMateriales" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTitulo" text="Título" prefWidth="250"/>
+            <TableColumn fx:id="colAnio" text="Año" prefWidth="70"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+            <TableColumn fx:id="colDisponible" text="Disponible" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Agregar" onAction="#onAgregar"/>
+        <Button text="Editar" onAction="#onEditar"/>
+        <Button text="Eliminar" onAction="#onEliminar"/>
+        <Separator orientation="VERTICAL"/>
+        <Button text="Prestar" onAction="#onPrestar"/>
+        <Button text="Devolver" onAction="#onDevolver"/>
+        <Button text="Calcular multa" onAction="#onCalcularMulta"/>
+    </HBox>
+</VBox>

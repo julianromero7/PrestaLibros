@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.controlador.FormularioController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Tipo" prefWidth="90"/>
+        <ComboBox fx:id="cmbTipo" prefWidth="220"/>
+    </HBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Título" prefWidth="90"/>
+        <TextField fx:id="txtTitulo" prefWidth="220"/>
+    </HBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Año" prefWidth="90"/>
+        <TextField fx:id="txtAnio" prefWidth="220"/>
+    </HBox>
+
+    <HBox fx:id="filaAutor" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Autor" prefWidth="90"/>
+        <TextField fx:id="txtAutor" prefWidth="220"/>
+    </HBox>
+    <HBox fx:id="filaPaginas" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Páginas" prefWidth="90"/>
+        <TextField fx:id="txtPaginas" prefWidth="220"/>
+    </HBox>
+    <HBox fx:id="filaNumero" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Número" prefWidth="90"/>
+        <TextField fx:id="txtNumero" prefWidth="220"/>
+    </HBox>
+    <HBox fx:id="filaMes" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Mes" prefWidth="90"/>
+        <TextField fx:id="txtMes" prefWidth="220"/>
+    </HBox>
+    <HBox fx:id="filaDuracion" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Duración (min)" prefWidth="90"/>
+        <TextField fx:id="txtDuracion" prefWidth="220"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Guardar" onAction="#onGuardar" defaultButton="true"/>
+        <Button text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+    </HBox>
+</VBox>
