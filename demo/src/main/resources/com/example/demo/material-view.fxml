@@ -29,5 +29,9 @@
         <Button text="Agregar" onAction="#onAgregar"/>
         <Button text="Editar" onAction="#onEditar"/>
         <Button text="Eliminar" onAction="#onEliminar"/>
+        <Separator orientation="VERTICAL"/>
+        <Button text="Prestar" onAction="#onPrestar"/>
+        <Button text="Devolver" onAction="#onDevolver"/>
+        <Button text="Calcular multa" onAction="#onCalcularMulta"/>
     </HBox>
 </VBox>
