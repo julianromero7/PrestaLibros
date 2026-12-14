@@ -10,12 +10,17 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
 
@@ -72,7 +77,15 @@ public class MaterialController {
 
     @FXML
     private void onAgregar() {
-        mostrarInfo("El formulario de agregar se construye en el siguiente paso.");
+        Material nuevo = abrirFormulario(null);
+        if (nuevo != null) {
+            try {
+                repositorio.agregar(nuevo);
+                cargarMateriales();
+            } catch (SQLException e) {
+                mostrarError("No se pudo guardar el material: " + e.getMessage());
+            }
+        }
     }
 
     @FXML
@@ -82,7 +95,15 @@ public class MaterialController {
             mostrarError("Debe seleccionar un material.");
             return;
         }
-        mostrarInfo("El formulario de editar se construye en el siguiente paso.");
+        Material editado = abrirFormulario(seleccionado);
+        if (editado != null) {
+            try {
+                repositorio.actualizar(editado);
+                cargarMateriales();
+            } catch (SQLException e) {
+                mostrarError("No se pudo actualizar el material: " + e.getMessage());
+            }
+        }
     }
 
     @FXML
@@ -105,11 +126,28 @@ public class MaterialController {
         }
     }
 
-    private void mostrarError(String mensaje) {
-        new Alert(Alert.AlertType.ERROR, mensaje).showAndWait();
+    private Material abrirFormulario(Material material) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/example/demo/formulario-view.fxml"));
+            Scene escena = new Scene(loader.load());
+            FormularioController controlador = loader.getController();
+            if (material != null) {
+                controlador.setMaterial(material);
+            }
+            Stage ventana = new Stage();
+            ventana.setTitle(material == null ? "Agregar material" : "Editar material");
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setScene(escena);
+            ventana.showAndWait();
+            return controlador.getResultado();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir el formulario: " + e.getMessage());
+            return null;
+        }
     }
 
-    private void mostrarInfo(String mensaje) {
-        new Alert(Alert.AlertType.INFORMATION, mensaje).showAndWait();
+    private void mostrarError(String mensaje) {
+        new Alert(Alert.AlertType.ERROR, mensaje).showAndWait();
     }
 }
